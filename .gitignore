@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env.local
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+dist/
+.cache/
+
+# Media (large video files - don't commit)
+backend/media/uploads/
+backend/media/processed/
+backend/media/frames/
+backend/media/hls/
+
+# SQLite database (local data - don't commit)
+backend/*.db
+backend/*.db-wal
+backend/*.db-shm
+
+# AI model weights (auto-downloaded at runtime)
+backend/models/*.pt
+backend/models/*.pth
+backend/models/ocr/
+
+# Windows
+Thumbs.db
+Desktop.ini
+*.lnk
+
+# IDE
+.idea/
+*.swp
+.DS_Store

@@ -1,0 +1,97 @@
+{
+  "folders": [
+    {
+      "name": "VolleyIQ v2",
+      "path": "."
+    },
+    {
+      "name": "Backend (FastAPI + CV)",
+      "path": "./backend"
+    },
+    {
+      "name": "Frontend (React)",
+      "path": "./frontend"
+    },
+    {
+      "name": "Database",
+      "path": "./database"
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "${workspaceFolder}/backend/venv/Scripts/python.exe",
+    "python.terminal.activateEnvironment": true,
+    "editor.formatOnSave": true,
+    "typescript.preferences.importModuleSpecifier": "relative",
+    "tailwindCSS.includeLanguages": {
+      "typescriptreact": "html"
+    },
+    "files.eol": "\n",
+    "terminal.integrated.defaultProfile.windows": "Command Prompt"
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.black-formatter",
+      "bradlc.vscode-tailwindcss",
+      "esbenp.prettier-vscode",
+      "rangav.vscode-thunder-client",
+      "alexcvzz.vscode-sqlite"
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "FastAPI \u2014 VolleyIQ Backend",
+        "type": "python",
+        "request": "launch",
+        "module": "uvicorn",
+        "args": [
+          "app.main:app",
+          "--reload",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8000",
+          "--ws",
+          "websockets"
+        ],
+        "cwd": "${workspaceFolder}/backend",
+        "env": {
+          "PYTHONPATH": "${workspaceFolder}/backend",
+          "OMP_NUM_THREADS": "4"
+        },
+        "console": "integratedTerminal",
+        "justMyCode": false
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Start Backend",
+        "type": "shell",
+        "command": "cd backend && venv\\Scripts\\activate && uvicorn app.main:app --reload --port 8000 --ws websockets",
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "presentation": {
+          "panel": "new",
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "Start Frontend",
+        "type": "shell",
+        "command": "cd frontend && npm run dev",
+        "group": "build",
+        "presentation": {
+          "panel": "new",
+          "reveal": "always"
+        }
+      }
+    ]
+  }
+}
